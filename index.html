@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#111827">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Meu Treino</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, Roboto, Arial, sans-serif; background: #111827; color: #f3f4f6; padding-bottom: 80px; }
+  header { background: #1f2937; padding: 16px; position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 12px; }
+  header h1 { font-size: 20px; flex: 1; }
+  header button { background: none; border: none; color: #60a5fa; font-size: 16px; cursor: pointer; }
+  main { padding: 16px; max-width: 560px; margin: 0 auto; }
+  .card { background: #1f2937; border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+  .card.clicavel { cursor: pointer; }
+  .card h3 { margin-bottom: 6px; }
+  .muted { color: #9ca3af; font-size: 14px; }
+  .btn { background: #2563eb; color: white; border: none; border-radius: 10px; padding: 12px 16px; font-size: 16px; width: 100%; margin-top: 8px; cursor: pointer; }
+  .btn.sec { background: #374151; }
+  .btn.red { background: #b91c1c; }
+  .btn.small { width: auto; padding: 8px 12px; font-size: 14px; margin: 0; }
+  input { background: #111827; color: #f3f4f6; border: 1px solid #374151; border-radius: 8px; padding: 10px; font-size: 16px; width: 100%; }
+  .row { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
+  .row input { flex: 1; min-width: 0; }
+  .trio { display: flex; gap: 8px; }
+  .trio > div { flex: 1; min-width: 0; }
+  .serie { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
+  .serie span { width: 28px; color: #9ca3af; }
+  .hist { margin-top: 8px; font-size: 14px; color: #9ca3af; }
+  .hist b { color: #34d399; }
+  .cron { text-align: center; padding: 16px; }
+  .cron .tempo { font-size: 56px; font-weight: bold; margin: 8px 0; }
+  .cron .tempo.fim { color: #34d399; }
+  .grafico { width: 100%; height: 160px; margin-top: 8px; }
+  label.pequeno { font-size: 13px; color: #9ca3af; display: block; margin-top: 10px; text-align: left; }
+  .tag { display: inline-block; border-radius: 8px; padding: 6px 10px; font-size: 14px; margin-top: 8px; }
+  .tag.subir { background: #064e3b; color: #6ee7b7; }
+  .tag.baixar { background: #7f1d1d; color: #fca5a5; }
+  .tag.manter { background: #1e3a8a; color: #93c5fd; }
+  .obs { color: #fbbf24; font-size: 14px; margin-top: 6px; }
+  .meta { font-size: 14px; color: #d1d5db; margin-top: 2px; }
+  .abas { display: flex; gap: 8px; margin-bottom: 12px; }
+  .aba { flex: 1; padding: 10px; border: none; border-radius: 10px; background: #1f2937; color: #9ca3af; font-size: 16px; cursor: pointer; }
+  .aba.ativa { background: #2563eb; color: #fff; }
+  .linha { border-left: 2px solid #374151; margin-left: 8px; padding-left: 16px; }
+  .marco { position: relative; padding: 6px 0 14px; }
+  .marco::before { content: ''; position: absolute; left: -23px; top: 12px; width: 12px; height: 12px; border-radius: 50%; background: #34d399; }
+  .marco.baixa::before { background: #f59e0b; }
+  .marco.teste::before { background: #1f2937; border: 2px dashed #9ca3af; }
+  .marco b { font-size: 18px; }
+</style>
+</head>
+<body>
+<header>
+  <button id="voltar" style="display:none">‹ Voltar</button>
+  <h1 id="titulo">Meu Treino</h1>
+</header>
+<main id="app"></main>
+
+<script>
+// ---------- DADOS ----------
+const CHAVE = 'meuTreinoV1';
+const primeiraVez = localStorage.getItem(CHAVE) === null;
+let dados = { treinos: [], registros: [] };
+try {
+  const salvo = JSON.parse(localStorage.getItem(CHAVE));
+  if (salvo && salvo.treinos && salvo.registros) dados = salvo;
+} catch (e) {}
+// treinos: [{id, nome, exercicios:[{id, nome, series, repMin, repMax, descanso, obs}]}]
+// registros: [{id, exId, data, series:[{kg, reps}]}]
+
+function salvar() { localStorage.setItem(CHAVE, JSON.stringify(dados)); }
+function novoId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+function esc(t) {
+  return String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+// ---------- PLANO SUGERIDO (treinos A, B e C) ----------
+// [nome, repMin, repMax, descanso em segundos, observação]
+const OBS_MAO = 'Comece leve: a mão esquerda ainda está cicatrizando.';
+const PLANO = [
+  { nome: 'Treino A - Empurrar', ex: [
+    ['Agachamento livre ou no smith', 6, 10, 120, ''],
+    ['Supino reto (barra ou halteres)', 6, 10, 120, ''],
+    ['Remada curvada ou remada baixa no cabo', 6, 10, 120, OBS_MAO],
+    ['Desenvolvimento de ombros com halteres', 6, 10, 120, ''],
+    ['Supino inclinado com halteres', 8, 12, 90, ''],
+    ['Puxada na frente', 8, 12, 90, OBS_MAO],
+    ['Tríceps na polia', 10, 15, 60, ''],
+    ['Rosca direta ou com halteres', 10, 15, 60, '']
+  ]},
+  { nome: 'Treino B - Puxar', ex: [
+    ['Leg press', 8, 12, 90, ''],
+    ['Remada baixa (triângulo ou barra)', 6, 10, 120, OBS_MAO],
+    ['Supino inclinado (barra ou halteres)', 6, 10, 120, ''],
+    ['Puxada na frente, pegada aberta', 8, 12, 90, OBS_MAO],
+    ['Elevação lateral', 10, 15, 60, ''],
+    ['Crucifixo na máquina ou voador', 10, 15, 60, ''],
+    ['Rosca martelo', 10, 15, 60, ''],
+    ['Tríceps testa ou francês', 8, 12, 90, '']
+  ]},
+  { nome: 'Treino C - Ombro e braço', ex: [
+    ['Stiff (halteres ou barra)', 8, 12, 120, ''],
+    ['Desenvolvimento no smith ou máquina', 6, 10, 120, ''],
+    ['Remada unilateral com halter', 8, 12, 90, OBS_MAO],
+    ['Supino reto com halteres', 8, 12, 90, ''],
+    ['Puxada com triângulo ou pegada supinada', 8, 12, 90, OBS_MAO],
+    ['Elevação lateral no cabo', 10, 15, 60, ''],
+    ['Rosca direta na barra W', 8, 12, 60, ''],
+    ['Tríceps corda na polia', 10, 15, 60, '']
+  ]}
+];
+
+function planoPendente() {
+  return PLANO.some(p => !dados.treinos.some(t => t.nome === p.nome));
+}
+function adicionarPlano() {
+  let add = 0;
+  PLANO.forEach(p => {
+    if (dados.treinos.some(t => t.nome === p.nome)) return;
+    dados.treinos.push({
+      id: novoId(),
+      nome: p.nome,
+      exercicios: p.ex.map(x => ({ id: novoId(), nome: x[0], series: 3, repMin: x[1], repMax: x[2], descanso: x[3], obs: x[4] }))
+    });
+    add++;
+  });
+  if (add) salvar();
+  return add;
+}
+function carregarPlano() {
+  adicionarPlano();
+  desenhar();
+}
+
+// ---------- NAVEGAÇÃO ----------
+const app = document.getElementById('app');
+const titulo = document.getElementById('titulo');
+const btnVoltar = document.getElementById('voltar');
+let pilha = [{ tela: 'home' }];
+let rascunho = [];
+let abaEx = 'treino';
+
+function ir(tela, arg) {
+  rascunho = [];
+  if (tela === 'exercicio') abaEx = 'treino';
+  pararTimer();
+  pilha.push({ tela, arg });
+  desenhar();
+}
+function voltar() {
+  rascunho = [];
+  pararTimer();
+  if (pilha.length > 1) pilha.pop();
+  desenhar();
+}
+btnVoltar.onclick = voltar;
+
+function desenhar() {
+  const atual = pilha[pilha.length - 1];
+  btnVoltar.style.display = pilha.length > 1 ? 'block' : 'none';
+  window.scrollTo(0, 0);
+  if (atual.tela === 'home') telaHome();
+  else if (atual.tela === 'treino') telaTreino(atual.arg);
+  else if (atual.tela === 'exercicio') telaExercicio(atual.arg);
+  else if (atual.tela === 'editar') telaEditar(atual.arg);
+}
+
+// ---------- FAIXA DE REPETIÇÕES E SUGESTÃO DE CARGA ----------
+function textoFaixa(e) {
+  const n = e.series || 3;
+  if (e.repMin && e.repMax) return `${n} séries de ${e.repMin} a ${e.repMax} repetições`;
+  return `${n} séries (sem faixa de repetições definida)`;
+}
+
+// Dupla progressão: compara o último treino com a faixa do exercício.
+function sugestao(e) {
+  if (!e.repMin || !e.repMax) return null;
+  const ult = ultimoRegistro(e.id);
+  if (!ult || !ult.series.length) return null;
+  const reps = ult.series.map(s => s.reps);
+  const abaixo = reps.filter(r => r < e.repMin).length;
+  if (abaixo * 2 >= reps.length) {
+    return { tipo: 'baixar', texto: 'Ficou pesado no último treino (abaixo de ' + e.repMin + ' reps). Diminua um pouco a carga.' };
+  }
+  if (reps.every(r => r >= e.repMax)) {
+    return { tipo: 'subir', texto: 'Você bateu ' + e.repMax + ' reps em todas as séries. Suba a carga hoje.' };
+  }
+  return { tipo: 'manter', texto: 'Mantenha a carga e tente somar repetições até ' + e.repMax + '.' };
+}
+function htmlSugestao(e) {
+  const s = sugestao(e);
+  return s ? `<div class="tag ${s.tipo}">${esc(s.texto)}</div>` : '';
+}
+
+// ---------- FORMULÁRIO DE EXERCÍCIO (criar e editar) ----------
+function formEx(p, e) {
+  e = e || {};
+  const v = x => (x === undefined || x === null) ? '' : esc(x);
+  return `
+    <input id="${p}Nome" placeholder="Ex.: Supino reto" value="${v(e.nome)}">
+    <div class="trio">
+      <div><label class="pequeno">Séries</label><input id="${p}Series" type="number" inputmode="numeric" value="${e.series || 3}"></div>
+      <div><label class="pequeno">Reps mínimo</label><input id="${p}Min" type="number" inputmode="numeric" value="${v(e.repMin)}"></div>
+      <div><label class="pequeno">Reps máximo</label><input id="${p}Max" type="number" inputmode="numeric" value="${v(e.repMax)}"></div>
+    </div>
+    <label class="pequeno">Descanso entre séries (segundos)</label>
+    <input id="${p}Desc" type="number" inputmode="numeric" value="${e.descanso || 90}">
+    <label class="pequeno">Observação (opcional)</label>
+    <input id="${p}Obs" placeholder="Ex.: ir leve por causa da mão" value="${v(e.obs)}">`;
+}
+function lerForm(p) {
+  const pega = id => document.getElementById(p + id).value;
+  const nome = pega('Nome').trim();
+  if (!nome) { alert('Digite o nome do exercício.'); return null; }
+  const series = parseInt(pega('Series'), 10) || 3;
+  const minS = pega('Min').trim(), maxS = pega('Max').trim();
+  let repMin = null, repMax = null;
+  if (minS || maxS) {
+    repMin = parseInt(minS, 10);
+    repMax = parseInt(maxS, 10);
+    if (!repMin || !repMax || repMax < repMin) {
+      alert('Confira a faixa de repetições: preencha mínimo e máximo, com o máximo maior ou igual ao mínimo.');
+      return null;
+    }
+  }
+  const descanso = parseInt(pega('Desc'), 10);
+  if (!descanso || descanso < 5) { alert('Digite um descanso de pelo menos 5 segundos.'); return null; }
+  return { nome, series, repMin, repMax, descanso, obs: pega('Obs').trim() };
+}
+
+// ---------- TELA: LISTA DE TREINOS ----------
+function telaHome() {
+  titulo.textContent = 'Meus Treinos';
+  let h = '';
+  if (dados.treinos.length === 0) {
+    h += '<p class="muted" style="margin-bottom:12px">Nenhum treino ainda. Crie o primeiro abaixo.</p>';
+  }
+  dados.treinos.forEach(t => {
+    h += `<div class="card clicavel" onclick="ir('treino','${t.id}')">
+      <h3>${esc(t.nome)}</h3>
+      <div class="muted">${t.exercicios.length} exercício(s)</div>
+    </div>`;
+  });
+  h += `<div class="card">
+    <h3>Novo treino</h3>
+    <div class="row">
+      <input id="nomeTreino" placeholder="Ex.: Treino D - Pernas">
+      <button class="btn small" onclick="criarTreino()">Criar</button>
+    </div>
+  </div>`;
+  if (planoPendente()) {
+    h += `<button class="btn sec" onclick="carregarPlano()">Adicionar treinos A, B e C sugeridos</button>`;
+  }
+  h += `<button class="btn sec" onclick="exportar()">Exportar backup</button>`;
+  h += `<button class="btn sec" onclick="document.getElementById('arq').click()">Importar backup</button>`;
+  h += `<input type="file" id="arq" accept=".json" style="display:none" onchange="importar(event)">`;
+  app.innerHTML = h;
+}
+
+function criarTreino() {
+  const nome = document.getElementById('nomeTreino').value.trim();
+  if (!nome) return;
+  dados.treinos.push({ id: novoId(), nome, exercicios: [] });
+  salvar();
+  desenhar();
+}
+
+// ---------- TELA: EXERCÍCIOS DE UM TREINO ----------
+function telaTreino(idTreino) {
+  const t = dados.treinos.find(x => x.id === idTreino);
+  titulo.textContent = t.nome;
+  let h = '';
+  if (t.exercicios.length === 0) {
+    h += '<p class="muted" style="margin-bottom:12px">Nenhum exercício. Adicione abaixo.</p>';
+  }
+  t.exercicios.forEach((e, i) => {
+    const ult = ultimoRegistro(e.id);
+    const resumo = ult ? ult.series.map(s => s.kg + 'kg x ' + s.reps).join(' | ') : 'Sem registros ainda';
+    h += `<div class="card clicavel" onclick="ir('exercicio','${t.id}|${e.id}')">
+      <h3>${i + 1}. ${esc(e.nome)}</h3>
+      <div class="meta">${textoFaixa(e)} · descanso ${e.descanso || 90}s</div>
+      <div class="muted">Último: ${esc(resumo)}</div>
+      ${htmlSugestao(e)}
+      <div class="row" style="justify-content:flex-end">
+        <button class="btn small sec" onclick="event.stopPropagation();mover('${t.id}','${e.id}',-1)">↑</button>
+        <button class="btn small sec" onclick="event.stopPropagation();mover('${t.id}','${e.id}',1)">↓</button>
+      </div>
+    </div>`;
+  });
+  h += `<div class="card">
+    <h3>Novo exercício</h3>
+    ${formEx('novo')}
+    <button class="btn" onclick="criarExercicio('${t.id}')">Adicionar exercício</button>
+  </div>`;
+  h += `<div class="card">
+    <h3>Nome do treino</h3>
+    <div class="row">
+      <input id="renomear" value="${esc(t.nome)}">
+      <button class="btn small" onclick="renomearTreino('${t.id}')">Salvar</button>
+    </div>
+  </div>`;
+  h += `<button class="btn red" onclick="apagarTreino('${t.id}')">Apagar este treino</button>`;
+  app.innerHTML = h;
+}
+
+function criarExercicio(idTreino) {
+  const f = lerForm('novo');
+  if (!f) return;
+  const t = dados.treinos.find(x => x.id === idTreino);
+  t.exercicios.push(Object.assign({ id: novoId() }, f));
+  salvar();
+  desenhar();
+}
+
+function renomearTreino(idTreino) {
+  const nome = document.getElementById('renomear').value.trim();
+  if (!nome) return;
+  dados.treinos.find(x => x.id === idTreino).nome = nome;
+  salvar();
+  desenhar();
+}
+
+function mover(idTreino, idEx, d) {
+  const t = dados.treinos.find(x => x.id === idTreino);
+  const i = t.exercicios.findIndex(x => x.id === idEx);
+  const j = i + d;
+  if (j < 0 || j >= t.exercicios.length) return;
+  [t.exercicios[i], t.exercicios[j]] = [t.exercicios[j], t.exercicios[i]];
+  salvar();
+  desenhar();
+}
+
+function apagarTreino(idTreino) {
+  if (!confirm('Apagar este treino? O histórico dos exercícios também será removido.')) return;
+  const t = dados.treinos.find(x => x.id === idTreino);
+  const ids = t.exercicios.map(e => e.id);
+  dados.registros = dados.registros.filter(r => !ids.includes(r.exId));
+  dados.treinos = dados.treinos.filter(x => x.id !== idTreino);
+  salvar();
+  pilha = [{ tela: 'home' }];
+  desenhar();
+}
+
+function ultimoRegistro(exId) {
+  const lista = dados.registros.filter(r => r.exId === exId).sort((a, b) => b.data.localeCompare(a.data));
+  return lista[0] || null;
+}
+
+// ---------- TELA: REGISTRAR SÉRIES DE UM EXERCÍCIO ----------
+function telaExercicio(arg) {
+  const [idTreino, idEx] = arg.split('|');
+  const t = dados.treinos.find(x => x.id === idTreino);
+  const e = t.exercicios.find(x => x.id === idEx);
+  titulo.textContent = e.nome;
+  const descanso = e.descanso || 90;
+
+  const ult = ultimoRegistro(idEx);
+  if (rascunho.length === 0) {
+    if (ult) {
+      rascunho = ult.series.map(s => ({ kg: s.kg, reps: s.reps }));
+    } else {
+      rascunho = [];
+      for (let i = 0; i < (e.series || 3); i++) rascunho.push({ kg: '', reps: '' });
+    }
+  }
+
+  let h = barraAbas();
+  if (abaEx === 'marcos') {
+    h += htmlMarcos(idEx);
+    app.innerHTML = h;
+    return;
+  }
+  // Meta e sugestão
+  h += `<div class="card">
+    <h3>Meta</h3>
+    <div class="meta">${textoFaixa(e)}</div>
+    ${e.obs ? `<div class="obs">${esc(e.obs)}</div>` : ''}
+    ${ult ? `<div class="hist">Último treino (${formatarData(ult.data)}): <b>${ult.series.map(s => s.kg + 'kg x ' + s.reps).join(' | ')}</b></div>` : ''}
+    ${htmlSugestao(e)}
+  </div>`;
+
+  // Cronômetro
+  h += `<div class="card cron">
+    <div class="muted">Descanso deste exercício: ${descanso}s</div>
+    <div class="tempo" id="tempoCron">${formatarTempo(descanso)}</div>
+    <button class="btn" onclick="iniciarDescanso(${descanso})">Iniciar descanso</button>
+    <button class="btn sec" onclick="pararDescanso(${descanso})">Parar</button>
+  </div>`;
+
+  // Séries de hoje
+  h += '<div class="card"><h3>Hoje</h3>';
+  rascunho.forEach((s, i) => {
+    h += `<div class="serie">
+      <span>${i + 1}</span>
+      <input type="number" inputmode="decimal" placeholder="kg" value="${s.kg}" oninput="rascunho[${i}].kg=this.value">
+      <input type="number" inputmode="numeric" placeholder="reps" value="${s.reps}" oninput="rascunho[${i}].reps=this.value">
+      <button class="btn small red" onclick="tirarSerie(${i})">x</button>
+    </div>`;
+  });
+  h += `<button class="btn sec" onclick="maisSerie()">+ Adicionar série</button>`;
+  h += `<button class="btn" onclick="salvarRegistro('${idEx}')">Salvar treino de hoje</button>`;
+  h += '</div>';
+
+  // Gráfico de evolução
+  const hist = dados.registros.filter(r => r.exId === idEx).sort((a, b) => b.data.localeCompare(a.data));
+  // (o gráfico fica na aba Marcos)
+
+  // Histórico
+  if (hist.length) {
+    h += '<div class="card"><h3>Histórico</h3>';
+    hist.slice(0, 15).forEach(r => {
+      h += `<div class="hist">${formatarData(r.data)}: ${r.series.map(s => s.kg + 'kg x ' + s.reps).join(' | ')}
+        <a href="#" style="color:#f87171;margin-left:8px" onclick="apagarRegistro('${r.id}');return false;">apagar</a></div>`;
+    });
+    h += '</div>';
+  }
+
+  h += `<button class="btn sec" onclick="ir('editar','${idTreino}|${idEx}')">Editar este exercício</button>`;
+  app.innerHTML = h;
+}
+
+function maisSerie() {
+  const u = rascunho[rascunho.length - 1] || { kg: '', reps: '' };
+  rascunho.push({ kg: u.kg, reps: u.reps });
+  desenhar();
+}
+function tirarSerie(i) {
+  rascunho.splice(i, 1);
+  if (rascunho.length === 0) rascunho.push({ kg: '', reps: '' });
+  desenhar();
+}
+
+function salvarRegistro(idEx) {
+  const series = rascunho
+    .filter(s => s.kg !== '' && s.reps !== '')
+    .map(s => ({ kg: parseFloat(s.kg), reps: parseInt(s.reps, 10) }));
+  if (series.length === 0) { alert('Preencha ao menos uma série com kg e repetições.'); return; }
+  dados.registros.push({ id: novoId(), exId: idEx, data: new Date().toISOString(), series });
+  salvar();
+  voltar();
+}
+
+function apagarRegistro(id) {
+  if (!confirm('Apagar este registro?')) return;
+  dados.registros = dados.registros.filter(r => r.id !== id);
+  salvar();
+  desenhar();
+}
+
+function formatarData(iso) {
+  const d = new Date(iso);
+  return d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+}
+
+// ---------- ABAS E MARCOS DE PROGRESSÃO ----------
+function barraAbas() {
+  const b = (id, txt) => `<button class="aba${abaEx === id ? ' ativa' : ''}" onclick="mudarAba('${id}')">${txt}</button>`;
+  return `<div class="abas">${b('treino', 'Treino')}${b('marcos', 'Marcos')}</div>`;
+}
+function mudarAba(a) {
+  abaEx = a;
+  desenhar();
+}
+
+function dataLonga(iso) {
+  return new Date(iso).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+}
+
+// Marco = carga máxima do treino que se repete como máxima no treino seguinte.
+// A data do marco é a do treino que confirmou a carga.
+function calcularMarcos(idEx) {
+  const sess = dados.registros
+    .filter(r => r.exId === idEx && r.series.length)
+    .sort((a, b) => a.data.localeCompare(b.data))
+    .map(r => ({ data: r.data, max: Math.max(...r.series.map(s => s.kg)) }));
+  const marcos = [];
+  for (let i = 1; i < sess.length; i++) {
+    if (sess[i].max === sess[i - 1].max) {
+      const ult = marcos[marcos.length - 1];
+      if (!ult || ult.kg !== sess[i].max) marcos.push({ kg: sess[i].max, data: sess[i].data });
+    }
+  }
+  let teste = null;
+  if (sess.length) {
+    const ultima = sess[sess.length - 1];
+    const ultMarco = marcos[marcos.length - 1];
+    if (!ultMarco || ultMarco.kg !== ultima.max) teste = { kg: ultima.max, data: ultima.data };
+  }
+  return { marcos, teste, sessoes: sess.length };
+}
+
+function htmlMarcos(idEx) {
+  const { marcos, teste, sessoes } = calcularMarcos(idEx);
+  let h = '<div class="card"><h3>Marcos de carga</h3>';
+  if (sessoes === 0) {
+    h += '<div class="muted">Nenhum treino registrado ainda. Salve um treino para começar.</div>';
+  } else {
+    h += '<div class="muted" style="margin-bottom:10px">Um marco aparece quando a carga máxima do treino se repete no treino seguinte. A data é a do treino que confirmou. O mais recente fica em cima.</div>';
+    h += '<div class="linha">';
+    if (teste) {
+      h += `<div class="marco teste"><b>${teste.kg} kg</b> <span class="muted">em teste</span>
+        <div class="muted">treino de ${dataLonga(teste.data)}. Vira marco se essa carga se repetir como máxima no próximo treino.</div></div>`;
+    }
+    const inversa = marcos.slice().reverse();
+    inversa.forEach((m, i) => {
+      const anterior = inversa[i + 1];
+      const baixou = anterior && m.kg < anterior.kg;
+      h += `<div class="marco${baixou ? ' baixa' : ''}"><b>${m.kg} kg</b>${baixou ? ' <span class="muted">(menor que o marco anterior)</span>' : ''}
+        <div class="muted">desde ${dataLonga(m.data)}</div></div>`;
+    });
+    h += '</div>';
+    if (!marcos.length) h += '<div class="muted" style="margin-top:4px">Ainda sem marcos confirmados.</div>';
+  }
+  h += '</div>';
+
+  if (sessoes >= 2) {
+    h += `<div class="card"><h3>Evolução da maior carga</h3>${desenharGrafico(idEx)}</div>`;
+  } else {
+    h += '<div class="card"><h3>Evolução da maior carga</h3><div class="muted">O gráfico aparece depois de 2 treinos salvos.</div></div>';
+  }
+  return h;
+}
+
+// ---------- TELA: EDITAR EXERCÍCIO ----------
+function telaEditar(arg) {
+  const [idTreino, idEx] = arg.split('|');
+  const t = dados.treinos.find(x => x.id === idTreino);
+  const e = t.exercicios.find(x => x.id === idEx);
+  titulo.textContent = 'Editar exercício';
+  let h = `<div class="card">
+    <h3>${esc(e.nome)}</h3>
+    ${formEx('ed', e)}
+    <button class="btn" onclick="salvarEdicao('${idTreino}','${idEx}')">Salvar alterações</button>
+  </div>`;
+  h += `<button class="btn red" onclick="apagarExercicio('${idTreino}','${idEx}')">Apagar este exercício</button>`;
+  app.innerHTML = h;
+}
+
+function salvarEdicao(idTreino, idEx) {
+  const f = lerForm('ed');
+  if (!f) return;
+  const t = dados.treinos.find(x => x.id === idTreino);
+  const e = t.exercicios.find(x => x.id === idEx);
+  Object.assign(e, f);
+  salvar();
+  voltar();
+}
+
+function apagarExercicio(idTreino, idEx) {
+  if (!confirm('Apagar este exercício e o histórico dele?')) return;
+  const t = dados.treinos.find(x => x.id === idTreino);
+  t.exercicios = t.exercicios.filter(x => x.id !== idEx);
+  dados.registros = dados.registros.filter(r => r.exId !== idEx);
+  salvar();
+  rascunho = [];
+  pararTimer();
+  pilha = pilha.slice(0, -2);
+  desenhar();
+}
+
+// ---------- CRONÔMETRO ----------
+let timerCron = null;
+let audioCtx = null;
+
+function formatarTempo(seg) {
+  const m = Math.floor(seg / 60);
+  const s = seg % 60;
+  return m + ':' + String(s).padStart(2, '0');
+}
+
+function pararTimer() {
+  if (timerCron) { clearInterval(timerCron); timerCron = null; }
+}
+
+function iniciarDescanso(total) {
+  pararDescanso(total);
+  // Cria o áudio já no toque, senão o navegador bloqueia o som depois
+  try { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {}
+  const fim = Date.now() + total * 1000;
+  timerCron = setInterval(() => {
+    const resta = Math.max(0, Math.ceil((fim - Date.now()) / 1000));
+    const el = document.getElementById('tempoCron');
+    if (el) {
+      el.textContent = formatarTempo(resta);
+      el.classList.toggle('fim', resta === 0);
+    }
+    if (resta === 0) {
+      pararTimer();
+      avisarFim();
+    }
+  }, 250);
+}
+
+function pararDescanso(total) {
+  pararTimer();
+  const el = document.getElementById('tempoCron');
+  if (el) { el.textContent = formatarTempo(total); el.classList.remove('fim'); }
+}
+
+function avisarFim() {
+  if (navigator.vibrate) navigator.vibrate([300, 150, 300, 150, 300]);
+  if (!audioCtx) return;
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  [0, 0.35, 0.7].forEach(atraso => {
+    const osc = audioCtx.createOscillator();
+    const ganho = audioCtx.createGain();
+    osc.frequency.value = 880;
+    ganho.gain.value = 0.3;
+    osc.connect(ganho);
+    ganho.connect(audioCtx.destination);
+    osc.start(audioCtx.currentTime + atraso);
+    osc.stop(audioCtx.currentTime + atraso + 0.2);
+  });
+}
+
+// ---------- GRÁFICO ----------
+function desenharGrafico(idEx) {
+  const lista = dados.registros
+    .filter(r => r.exId === idEx)
+    .sort((a, b) => a.data.localeCompare(b.data))
+    .slice(-12)
+    .map(r => ({ data: r.data, max: Math.max(...r.series.map(s => s.kg)) }));
+  const W = 320, H = 160, ml = 36, mr = 12, mt = 14, mb = 26;
+  const maxV = Math.max(...lista.map(p => p.max));
+  const minV = Math.min(...lista.map(p => p.max));
+  const folga = (maxV - minV) * 0.2 || 1;
+  const topo = maxV + folga, base = Math.max(0, minV - folga);
+  const x = i => ml + (lista.length === 1 ? 0 : i * (W - ml - mr) / (lista.length - 1));
+  const y = v => mt + (topo - v) * (H - mt - mb) / (topo - base);
+  const pontos = lista.map((p, i) => x(i) + ',' + y(p.max)).join(' ');
+  let svg = `<svg class="grafico" viewBox="0 0 ${W} ${H}">`;
+  svg += `<line x1="${ml}" y1="${y(base)}" x2="${W - mr}" y2="${y(base)}" stroke="#374151"/>`;
+  svg += `<text x="4" y="${y(topo) + 4}" fill="#9ca3af" font-size="10">${Math.round(topo)}kg</text>`;
+  svg += `<text x="4" y="${y(base)}" fill="#9ca3af" font-size="10">${Math.round(base)}kg</text>`;
+  svg += `<polyline points="${pontos}" fill="none" stroke="#34d399" stroke-width="2.5"/>`;
+  lista.forEach((p, i) => {
+    svg += `<circle cx="${x(i)}" cy="${y(p.max)}" r="4" fill="#34d399"/>`;
+    svg += `<text x="${x(i)}" y="${y(p.max) - 8}" fill="#f3f4f6" font-size="10" text-anchor="middle">${p.max}</text>`;
+    if (i === 0 || i === lista.length - 1) {
+      svg += `<text x="${x(i)}" y="${H - 8}" fill="#9ca3af" font-size="10" text-anchor="middle">${formatarData(p.data)}</text>`;
+    }
+  });
+  svg += '</svg>';
+  return svg;
+}
+
+// ---------- BACKUP ----------
+function exportar() {
+  const blob = new Blob([JSON.stringify(dados, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'backup-treino.json';
+  a.click();
+}
+function importar(ev) {
+  const arq = ev.target.files[0];
+  if (!arq) return;
+  const leitor = new FileReader();
+  leitor.onload = () => {
+    try {
+      const novo = JSON.parse(leitor.result);
+      if (!novo.treinos || !novo.registros) throw new Error();
+      if (!confirm('Isso substitui os dados atuais. Continuar?')) return;
+      dados = novo;
+      salvar();
+      pilha = [{ tela: 'home' }];
+      desenhar();
+    } catch (e) { alert('Arquivo inválido.'); }
+  };
+  leitor.readAsText(arq);
+}
+
+// ---------- INÍCIO ----------
+// Na primeira vez que o app abre, já vem com os treinos A, B e C cadastrados.
+if (primeiraVez) adicionarPlano();
+desenhar();
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+</script>
+</body>
+</html>
