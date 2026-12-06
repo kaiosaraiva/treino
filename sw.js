@@ -1,6 +1,6 @@
 // Service worker: deixa o app funcionar sem internet.
 // Quando mudar o app, troque o número da versão abaixo para o celular pegar a atualização.
-const VERSAO = 'treino-v4';
+const VERSAO = 'treino-v5';
 const ARQUIVOS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {

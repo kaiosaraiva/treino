@@ -105,9 +105,60 @@ try {
   .modal-fundo { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: flex; align-items: center; justify-content: center; padding: 1rem; z-index: 50; }
   .modal { background: var(--card); color: var(--texto); border-radius: .875rem; padding: 1.25rem; width: 100%; max-width: 24rem; }
   .modal p { margin-bottom: .5rem; line-height: 1.4; }
+  .ico { flex: none; }
+  .ico .b { fill: var(--muted); opacity: .35; }
+  .ico .h { fill: var(--azul-txt); }
+  .h-ico { display: flex; align-items: center; gap: .625rem; }
+  .ico-grupo { display: inline-flex; align-items: center; gap: .25rem; flex: none; }
+  .ico-sec { display: inline-flex; flex-direction: column; gap: .125rem; }
+  .ex-grupo { color: var(--meta); font-size: .875rem; margin-top: .375rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: .375rem; margin-top: .375rem; }
+  .chip { position: relative; margin: 0; }
+  .chip input { position: absolute; opacity: 0; width: 0; height: 0; }
+  .chip span { display: inline-block; padding: .375rem .625rem; border: 1px solid var(--borda); border-radius: 1rem; font-size: .875rem; background: var(--campo); color: var(--texto); cursor: pointer; }
+  .chip input:checked + span { background: var(--azul); border-color: var(--azul); color: #fff; }
+  .chip input:focus-visible + span { outline: 2px solid var(--azul-txt); }
+  .topo-semana { display: flex; justify-content: space-between; align-items: center; gap: .75rem; }
+  .semana-n { font-size: 1.125rem; margin-top: .125rem; }
+  .chama { display: flex; align-items: center; gap: .25rem; font-size: 1.5rem; color: var(--muted); }
+  .chama svg { fill: var(--muted); }
+  .chama.acesa { color: var(--laranja); }
+  .chama.acesa svg { fill: var(--laranja); }
+  .dias-semana { display: flex; justify-content: space-between; margin-top: .75rem; }
+  .dia { display: flex; flex-direction: column; align-items: center; gap: .25rem; flex: 1; }
+  .dia span { font-size: .8125rem; color: var(--muted); }
+  .dia .bola { width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 2px solid var(--borda); background: var(--campo); display: flex; align-items: center; justify-content: center; color: #fff; font-weight: bold; }
+  .dia.ok .bola { background: var(--azul); border-color: var(--azul-txt); }
+  .dia.ok span { color: var(--texto); }
+  .grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: .625rem; margin-bottom: .75rem; }
+  .tile { background: var(--card); border: 1px solid var(--borda); border-radius: .875rem; padding: .75rem .25rem; text-align: center; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: .25rem; }
+  .tile b { font-size: .8125rem; }
+  .tile span { color: var(--muted); font-size: .8125rem; }
+  .tile-geral { display: flex; align-items: center; gap: .875rem; }
+  .barra { height: .5rem; border-radius: .25rem; background: var(--sec); overflow: hidden; margin-top: .5rem; }
+  .barra i { display: block; height: 100%; background: var(--verde); }
+  .emblemas { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
+  .emb-item { display: flex; flex-direction: column; align-items: center; width: 4.5rem; }
+  .emb-item span { font-size: .75rem; color: var(--muted); }
+  .emb .gl .h { fill: #0b1220; }
+  .emb .gl .b { fill: #0b1220; opacity: .28; }
+  .emb .gl2 { fill: #0b1220; stroke: #0b1220; }
+  .emb.bloq .gl .h, .emb.bloq .gl .b { fill: var(--muted); }
+  .emb.bloq .gl2 { fill: var(--muted); stroke: var(--muted); }
+  .conq-nova { display: flex; align-items: center; gap: .75rem; padding: .375rem 0; }
+  .previa { width: 100%; border-radius: .75rem; border: 1px solid var(--borda); margin-top: .75rem; display: block; }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="t0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0b27a"/><stop offset="1" stop-color="#9a5a26"/></linearGradient>
+  <linearGradient id="t1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8fafc"/><stop offset="1" stop-color="#8b96a8"/></linearGradient>
+  <linearGradient id="t2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#d49a0b"/></linearGradient>
+  <linearGradient id="t3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#93c5fd"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient>
+  <linearGradient id="t4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0f2fe"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+  <linearGradient id="t5" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5d0fe"/><stop offset="1" stop-color="#9333ea"/></linearGradient>
+  <linearGradient id="tx" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--card)"/><stop offset="1" style="stop-color:var(--sec)"/></linearGradient>
+</defs></svg>
 <header>
   <button id="voltar" style="display:none">‹ Voltar</button>
   <h1 id="titulo">Meu Treino</h1>
@@ -123,7 +174,7 @@ const CHAVE = 'meuTreinoV1';              // treinos e registros (entra no backu
 const CHAVE_CFG = 'meuTreinoConfigV1';    // configurações deste aparelho
 const CHAVE_RASC = 'meuTreinoRascunhosV1';// séries digitadas e ainda não salvas
 const CHAVE_SESSAO = 'meuTreinoSessaoV1'; // treino em andamento (não entra no backup)
-const VERSAO_APP = '1.3';
+const VERSAO_APP = '1.4';
 const VALIDADE_RASC = 12 * 3600 * 1000;   // rascunho vale 12 horas
 
 let avisouFalha = false;
@@ -145,7 +196,7 @@ if (!Array.isArray(dados.sessoes)) dados.sessoes = []; // treinos finalizados: [
 // treinos: [{id, nome, dia (0-6 ou null), exercicios:[{id, nome, tipo, series, repMin, repMax, descanso, obs}]}]
 // registros: [{id, exId, data, series:[{kg, reps}]}]   (em exercícios de tempo: kg = 0 e reps = segundos)
 
-const cfgPadrao = { tema: 'auto', fonte: 'normal', som: true, vibrar: true, telaLigada: true, descansoPadrao: 90, ultimoBackup: null, lembrarEm: 0, planoAdicionado: false };
+const cfgPadrao = { tema: 'auto', fonte: 'normal', som: true, vibrar: true, telaLigada: true, descansoPadrao: 90, ultimoBackup: null, lembrarEm: 0, planoAdicionado: false, nomeImagem: 'Kaio Saraiva' };
 let cfg = Object.assign({}, cfgPadrao);
 try { Object.assign(cfg, JSON.parse(lsGet(CHAVE_CFG) || '{}')); } catch (e) {}
 
@@ -303,6 +354,7 @@ function adicionarPlano() {
     });
   });
   cfg.planoAdicionado = true;
+  garantirGrupos();
   salvar(); salvarCfg();
 }
 function carregarPlano() {
@@ -336,7 +388,7 @@ function voltar() {
   if (pilha.length > 1) pilha.pop();
   desenhar();
 }
-function resetHome() { pilha = [{ tela: 'home' }]; desenhar(); }
+function resetHome() { abaHome = 'treinos'; pilha = [{ tela: 'home' }]; desenhar(); }
 btnVoltar.onclick = voltar;
 
 function desenhar(manter) {
@@ -351,6 +403,7 @@ function desenhar(manter) {
   else if (atual.tela === 'config') telaConfig();
   else if (atual.tela === 'resumo') telaResumo(atual.arg);
   else if (atual.tela === 'historico') telaHistorico();
+  else if (atual.tela === 'grupo') telaGrupo(atual.arg);
   window.scrollTo(0, y);
   atualizarWakeLock();
 }
@@ -441,7 +494,9 @@ function adiarBackup() {
 
 function telaHome() {
   titulo.textContent = 'Meus Treinos';
-  let h = htmlSessaoAtiva() + htmlHoje();
+  let h = barraHome();
+  if (abaHome === 'conquistas') { app.innerHTML = h + htmlConquistas(); return; }
+  h += htmlSessaoAtiva() + htmlSemana() + htmlHoje();
   if (precisaBackup()) {
     h += `<div class="card">
       <h3>Hora de fazer um backup</h3>
@@ -569,7 +624,11 @@ function formEx(p, e) {
     <label class="pequeno">Descanso entre séries (segundos)</label>
     <input id="${p}Desc" type="number" inputmode="numeric" value="${e.descanso || cfg.descansoPadrao || 90}">
     <label class="pequeno">Observação (opcional)</label>
-    <input id="${p}Obs" placeholder="Ex.: ir leve por causa da mão" value="${v(e.obs)}">`;
+    <input id="${p}Obs" placeholder="Ex.: ir leve por causa da mão" value="${v(e.obs)}">
+    <label class="pequeno">Grupo muscular principal (as conquistas contam por ele)</label>
+    <select id="${p}Grupo"><option value="">Automático (pelo nome)</option>${Object.keys(GRUPOS).map(k => `<option value="${k}"${e.grupo === k ? ' selected' : ''}>${esc(GRUPOS[k])}</option>`).join('')}</select>
+    <label class="pequeno">Grupos secundários (opcional)</label>
+    <div class="chips" id="${p}Sec">${Object.keys(GRUPOS).map(k => `<label class="chip"><input type="checkbox" value="${k}"${(e.sec || []).includes(k) ? ' checked' : ''}><span>${esc(GRUPOS[k])}</span></label>`).join('')}</div>`;
 }
 function atualizarRotulos(p) {
   const tempo = document.getElementById(p + 'Tipo').value === 'tempo';
@@ -594,7 +653,11 @@ function lerForm(p) {
   }
   const descanso = parseInt(pega('Desc'), 10);
   if (!descanso || descanso < 5) { alert('Digite um descanso de pelo menos 5 segundos.'); return null; }
-  return { nome, tipo, series, repMin, repMax, descanso, obs: pega('Obs').trim() };
+  let grupo = pega('Grupo'), sec = Array.from(document.querySelectorAll('#' + p + 'Sec input:checked')).map(i => i.value), auto = null;
+  if (!grupo) { auto = classificar(nome); grupo = auto.g; }
+  if (!sec.length && auto) sec = auto.s;
+  sec = sec.filter(g => g !== grupo);
+  return { nome, tipo, series, repMin, repMax, descanso, obs: pega('Obs').trim(), grupo, sec };
 }
 
 // =====================================================================
@@ -618,7 +681,7 @@ function telaTreino(idTreino) {
     const resumo = ult ? fmtSeries(e, ult.series) : 'Sem registros ainda';
     const tipo = tipoDe(e);
     h += `<div class="card clicavel" onclick="ir('exercicio','${t.id}|${e.id}')">
-      <h3>${i + 1}. ${esc(e.nome)}${marcaFeito(t, e)}</h3>
+      <h3 class="h-ico">${htmlIcones(e)}<span>${i + 1}. ${esc(e.nome)}${marcaFeito(t, e)}</span></h3>
       <div class="meta">${textoFaixa(e)} · descanso ${e.descanso || 90}s</div>
       ${TIPOS[tipo].dica ? `<div class="muted">${esc(TIPOS[tipo].dica)}</div>` : ''}
       <div class="muted">Último: ${esc(resumo)}</div>
@@ -737,6 +800,7 @@ function telaExercicio(arg) {
   h += `<div class="card">
     <h3>Meta</h3>
     <div class="meta">${textoFaixa(e)}</div>
+    ${GRUPOS[e.grupo] ? `<div class="ex-grupo h-ico">${htmlIcones(e)}<span>${textoGrupo(e)}</span></div>` : ''}
     ${TIPOS[tipo].dica ? `<div class="muted">${esc(TIPOS[tipo].dica)}</div>` : ''}
     ${e.obs ? `<div class="obs">${esc(e.obs)}</div>` : ''}
     ${ult ? `<div class="hist">Último treino (${formatarData(ult.data)}): <b>${esc(fmtSeries(e, ult.series))}</b></div>` : ''}
@@ -1193,6 +1257,8 @@ function fecharSessao(fim) {
   salvarSessao();
   if (!regs.length) return null;
   const res = resumirSessao(s, fim, regs);
+  res.conquistas = sincronizarConquistas();
+  res.semanaCompleta = semanaRecemCompleta(new Date(s.inicio));
   dados.sessoes.push(res);
   salvar();
   return res;
@@ -1268,9 +1334,21 @@ function telaResumo(id) {
     </div>
     <div class="muted" style="margin-top:.625rem">${s.series} séries salvas. Quilos = carga × repetições de todas as séries em kg (flexão, prancha e graviton não entram na conta).</div>
   </div>`;
+  if (s.semanaCompleta) {
+    const f = faixaSemana(new Date(s.inicio));
+    h += `<div class="card destaque"><h3>Semana concluída! 🔥</h3><div class="muted">Você cumpriu os ${f.total} treinos da semana.</div>
+      <div class="row"><button class="btn small" onclick="compartilharImagem('semana','${f.chave}')">Compartilhar semana</button>
+      <button class="btn small sec" onclick="baixarImagem('semana','${f.chave}')">Baixar imagem</button></div></div>`;
+  }
+  h += htmlConquistasNovas(s.conquistas);
+  h += `<div class="card"><h3>Imagem do treino</h3>
+    <div class="row"><button class="btn small" onclick="compartilharImagem('treino','${s.id}')">Compartilhar</button>
+    <button class="btn small sec" onclick="baixarImagem('treino','${s.id}')">Baixar imagem</button></div>
+    <img id="previa-img" class="previa" alt="Prévia da imagem do treino"></div>`;
   h += `<button class="btn" onclick="resetHome()">Voltar ao início</button>`;
   h += `<button class="btn red" onclick="apagarSessao('${s.id}')">Apagar do histórico</button>`;
   app.innerHTML = h;
+  previaImagem('treino', s.id);
 }
 function apagarSessao(id) {
   if (!confirm('Apagar este treino do histórico? As cargas e repetições dos exercícios continuam salvas.')) return;
@@ -1293,6 +1371,471 @@ function htmlHistorico(n) {
 function telaHistorico() {
   titulo.textContent = 'Treinos finalizados';
   app.innerHTML = htmlHistorico(Infinity);
+}
+
+// =====================================================================
+//  GRUPOS MUSCULARES (ícones e classificação)
+// =====================================================================
+const GRUPOS = {
+  peito: 'Peito', costas: 'Costas', ombro: 'Ombro', biceps: 'Bíceps', triceps: 'Tríceps', abdomen: 'Abdômen',
+  quadriceps: 'Quadríceps', posterior: 'Posterior de coxa', gluteo: 'Glúteo', panturrilha: 'Panturrilha'
+};
+const GRUPO_FRENTE = { peito: 1, ombro: 1, biceps: 1, abdomen: 1, quadriceps: 1 };
+const FIG = {
+  cabeca: '<circle cx="24" cy="7" r="5.2"/>',
+  torso: '<rect x="14" y="14" width="20" height="26" rx="6"/>',
+  ombro: '<circle cx="10.5" cy="17.5" r="4.8"/><circle cx="37.5" cy="17.5" r="4.8"/>',
+  peito: '<ellipse cx="19.2" cy="20" rx="5.3" ry="4.6"/><ellipse cx="28.8" cy="20" rx="5.3" ry="4.6"/>',
+  costas: '<path d="M14 15 H34 L30.5 38 H17.5 Z"/>',
+  biceps: '<rect x="4.5" y="23" width="6.5" height="11" rx="3.2"/><rect x="37" y="23" width="6.5" height="11" rx="3.2"/>',
+  antebraco: '<rect x="3.5" y="35.5" width="6" height="11" rx="3"/><rect x="38.5" y="35.5" width="6" height="11" rx="3"/>',
+  abdomen: '<rect x="18.2" y="26" width="11.6" height="13" rx="3"/>',
+  quadriceps: '<rect x="14.5" y="40.5" width="8.6" height="16" rx="4.2"/><rect x="24.9" y="40.5" width="8.6" height="16" rx="4.2"/>',
+  canela: '<rect x="15.5" y="58" width="6.6" height="8" rx="3"/><rect x="25.9" y="58" width="6.6" height="8" rx="3"/>',
+  gluteo: '<ellipse cx="19.4" cy="42.5" rx="5.6" ry="4.8"/><ellipse cx="28.6" cy="42.5" rx="5.6" ry="4.8"/>',
+  posterior: '<rect x="14.5" y="48" width="8.6" height="9.5" rx="4.2"/><rect x="24.9" y="48" width="8.6" height="9.5" rx="4.2"/>'
+};
+FIG.triceps = FIG.biceps;
+FIG.panturrilha = FIG.canela;
+function figuraGrupo(g) {
+  const frente = !!GRUPO_FRENTE[g];
+  const base = frente
+    ? FIG.cabeca + FIG.torso + FIG.ombro + FIG.peito + FIG.abdomen + FIG.biceps + FIG.antebraco + FIG.quadriceps + FIG.canela
+    : FIG.cabeca + FIG.torso + FIG.ombro + FIG.costas + FIG.triceps + FIG.antebraco + FIG.gluteo + FIG.posterior + FIG.canela;
+  return `<g class="b">${base}</g><g class="h">${FIG[g]}</g>`;
+}
+function iconeGrupo(g, px) {
+  if (!GRUPOS[g]) return '';
+  return `<svg class="ico" viewBox="0 0 48 66" width="${Math.round(px * 48 / 66)}" height="${px}" role="img" aria-label="${esc(GRUPOS[g])}">${figuraGrupo(g)}</svg>`;
+}
+function htmlIcones(e) {
+  if (!GRUPOS[e.grupo]) return '';
+  const sec = (e.sec || []).filter(g => GRUPOS[g] && g !== e.grupo);
+  return `<span class="ico-grupo">${iconeGrupo(e.grupo, 40)}${sec.length ? `<span class="ico-sec">${sec.map(g => iconeGrupo(g, 22)).join('')}</span>` : ''}</span>`;
+}
+function textoGrupo(e) {
+  if (!GRUPOS[e.grupo]) return '';
+  const sec = (e.sec || []).filter(g => GRUPOS[g] && g !== e.grupo).map(g => GRUPOS[g]);
+  return `Grupo: <b>${esc(GRUPOS[e.grupo])}</b>` + (sec.length ? ` · também trabalha: ${esc(sec.join(', '))}` : '');
+}
+
+function norm(t) { return String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+const REGRAS_GRUPO = [
+  ['panturrilha', 'panturrilha', []], ['gemeos', 'panturrilha', []],
+  ['abdominal', 'abdomen', []], ['prancha', 'abdomen', []], ['crunch', 'abdomen', []], ['infra', 'abdomen', []],
+  ['voador invertido', 'ombro', ['costas']], ['voador', 'peito', ['ombro']], ['crucifixo', 'peito', ['ombro']], ['crossover', 'peito', []],
+  ['flexao', 'peito', ['triceps', 'ombro']], ['supino', 'peito', ['triceps', 'ombro']],
+  ['barra fixa', 'costas', ['biceps']], ['graviton', 'costas', ['biceps']], ['puxada', 'costas', ['biceps']],
+  ['remada', 'costas', ['biceps']], ['pulldown', 'costas', ['biceps']], ['pullover', 'costas', ['peito']], ['encolhimento', 'costas', ['ombro']],
+  ['elevacao pelvica', 'gluteo', ['posterior']], ['abdutora', 'gluteo', []], ['gluteo', 'gluteo', []], ['coice', 'gluteo', []],
+  ['elevacao lateral', 'ombro', []], ['elevacao frontal', 'ombro', []], ['desenvolvimento', 'ombro', ['triceps']],
+  ['triceps', 'triceps', []], ['frances', 'triceps', []], ['mergulho', 'triceps', ['peito']],
+  ['rosca', 'biceps', []],
+  ['leg press com pes altos', 'gluteo', ['posterior', 'quadriceps']], ['leg press', 'quadriceps', ['gluteo', 'posterior']],
+  ['agachamento bulgaro', 'quadriceps', ['gluteo']], ['agachamento', 'quadriceps', ['gluteo', 'posterior']], ['hack', 'quadriceps', ['gluteo']],
+  ['afundo', 'quadriceps', ['gluteo']], ['passada', 'quadriceps', ['gluteo']], ['extensora', 'quadriceps', []],
+  ['stiff', 'posterior', ['gluteo']], ['flexora', 'posterior', []], ['levantamento terra', 'posterior', ['gluteo', 'costas']]
+];
+function classificar(nome) {
+  const n = norm(nome);
+  for (const r of REGRAS_GRUPO) if (n.includes(r[0])) return { g: r[1], s: r[2].slice() };
+  return { g: '', s: [] };
+}
+function garantirGrupos() {
+  let mudou = false;
+  dados.treinos.forEach(t => t.exercicios.forEach(e => {
+    if (e.grupo === undefined) { const c = classificar(e.nome); e.grupo = c.g; e.sec = c.s; mudou = true; }
+    else if (!Array.isArray(e.sec)) { e.sec = []; mudou = true; }
+  }));
+  if (mudou) salvar();
+}
+
+// =====================================================================
+//  SEMANA (faixa de segunda a sexta) E SEQUÊNCIA
+// =====================================================================
+function pad2(n) { return String(n).padStart(2, '0'); }
+function chaveData(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+function segundaDe(d) {
+  const x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  x.setDate(x.getDate() - ((x.getDay() + 6) % 7));
+  return x;
+}
+function treinosDaSemana() {
+  return dados.treinos.filter(t => t.dia !== null && t.dia !== undefined).sort((a, b) => ordemDia(a) - ordemDia(b));
+}
+function semanasFeitas() {
+  const m = {};
+  dados.registros.forEach(r => {
+    if (!r.series || !r.series.length) return;
+    const t = treinoDoExercicio(r.exId);
+    if (!t) return;
+    const k = chaveData(segundaDe(new Date(r.data)));
+    (m[k] = m[k] || new Set()).add(t.id);
+  });
+  return m;
+}
+function faixaSemana(ref) {
+  const k = chaveData(segundaDe(ref));
+  const m = semanasFeitas()[k] || new Set();
+  const slots = treinosDaSemana().map(t => ({ id: t.id, rot: DIAS[t.dia].slice(0, 3), feito: m.has(t.id) }));
+  return { chave: k, slots, total: slots.length, feitos: slots.filter(s => s.feito).length };
+}
+function sequenciaSemanas() {
+  const ids = treinosDaSemana().map(t => t.id);
+  const m = semanasFeitas();
+  const vazio = { atual: 0, melhor: 0, completaAgora: false };
+  if (!ids.length) return vazio;
+  const chaves = Object.keys(m).sort();
+  if (!chaves.length) return vazio;
+  const completa = k => !!m[k] && ids.every(id => m[k].has(id));
+  const agoraK = chaveData(segundaDe(new Date()));
+  const d = new Date(chaves[0] + 'T00:00:00');
+  let corrida = 0, melhor = 0, guard = 0;
+  while (chaveData(d) < agoraK && guard++ < 2000) {
+    if (completa(chaveData(d))) { corrida++; melhor = Math.max(melhor, corrida); } else corrida = 0;
+    d.setDate(d.getDate() + 7);
+  }
+  const completaAgora = completa(agoraK);
+  const atual = corrida + (completaAgora ? 1 : 0);
+  return { atual, melhor: Math.max(melhor, atual), completaAgora };
+}
+function semanaStats(ref) {
+  const k = chaveData(segundaDe(ref));
+  const dias = new Set();
+  let kg = 0;
+  dados.registros.forEach(r => {
+    if (chaveData(segundaDe(new Date(r.data))) !== k) return;
+    const e = achaExercicio(r.exId);
+    if (!e) return;
+    dias.add(chaveData(new Date(r.data)) + '|' + r.exId);
+    if (tipoDe(e) === 'kg') r.series.forEach(s => { kg += s.kg * s.reps; });
+  });
+  return { exercicios: dias.size, kg: Math.round(kg) };
+}
+const PATH_CHAMA = 'M13.5 1.5c.3 3.4 2.4 4.9 4 7 1.4 1.8 2.2 3.6 2.2 5.6a7.7 7.7 0 0 1-15.4 0c0-2.1.8-3.9 2.1-5.3.3 1.7 1 2.7 2.1 3.1C8.2 8.4 10.8 5.2 13.5 1.5z';
+function svgChama(px) { return `<svg viewBox="0 0 24 24" width="${px}" height="${px}" aria-hidden="true"><path d="${PATH_CHAMA}"/></svg>`; }
+function htmlSemana() {
+  const f = faixaSemana(new Date());
+  if (!f.total) return '';
+  const q = sequenciaSemanas();
+  const completa = f.feitos === f.total;
+  let h = `<div class="card${completa ? ' destaque' : ''}" id="faixa-semana">
+    <div class="topo-semana">
+      <div><div class="muted">Esta semana</div><div class="semana-n"><b>${f.feitos}</b> de ${f.total}${completa ? ' · semana concluída!' : ''}</div></div>
+      <div class="chama${q.completaAgora ? ' acesa' : ''}" title="Semanas seguidas">${svgChama(30)}<b>${q.atual}</b></div>
+    </div>
+    <div class="dias-semana">${f.slots.map(s => `<div class="dia${s.feito ? ' ok' : ''}"><div class="bola">${s.feito ? '✓' : ''}</div><span>${s.rot}</span></div>`).join('')}</div>`;
+  if (completa) {
+    h += `<div class="row"><button class="btn small" onclick="compartilharImagem('semana','${f.chave}')">Compartilhar semana</button>
+      <button class="btn small sec" onclick="baixarImagem('semana','${f.chave}')">Baixar imagem</button></div>`;
+  }
+  return h + '</div>';
+}
+
+// =====================================================================
+//  CONQUISTAS
+// =====================================================================
+const NIVEIS = [
+  { n: 'Bronze' }, { n: 'Prata' }, { n: 'Ouro' }, { n: 'Safira' }, { n: 'Diamante' }, { n: 'Mestre' }
+];
+function abrev(v) {
+  if (v >= 1000000) return (v / 1000000) + 'M';
+  if (v >= 1000) return (v / 1000) + 'k';
+  return String(v);
+}
+function fmtTempoCurto(s) {
+  if (s >= 3600) { const h = Math.floor(s / 3600), m = Math.round((s % 3600) / 60); return h + 'h' + (m ? pad2(m) : ''); }
+  if (s >= 60) { const m = Math.floor(s / 60), r = s % 60; return m + 'min' + (r ? pad2(r) : ''); }
+  return s + 's';
+}
+function estatisticasConq() {
+  const E = { dias: {}, kg: {}, pr: {}, tempoAcum: 0, melhorTempo: 0, diasTodos: new Set(), kgTotal: 0 };
+  Object.keys(GRUPOS).forEach(g => { E.dias[g] = new Set(); E.kg[g] = 0; E.pr[g] = 0; });
+  dados.registros.forEach(r => {
+    const e = achaExercicio(r.exId);
+    if (!e || !r.series || !r.series.length) return;
+    const dia = dataLocal(r.data), g = e.grupo, tipo = tipoDe(e);
+    E.diasTodos.add(dia);
+    if (GRUPOS[g]) E.dias[g].add(dia);
+    if (tipo === 'kg') {
+      const v = r.series.reduce((a, s) => a + s.kg * s.reps, 0);
+      E.kgTotal += v;
+      if (GRUPOS[g]) E.kg[g] += v;
+    }
+    if (tipo === 'tempo' && g === 'abdomen') r.series.forEach(s => { E.tempoAcum += s.reps; E.melhorTempo = Math.max(E.melhorTempo, s.reps); });
+  });
+  dados.treinos.forEach(t => t.exercicios.forEach(e => {
+    if (!GRUPOS[e.grupo]) return;
+    const tipo = tipoDe(e);
+    let melhor = null;
+    sessoesDe(e.id, tipo).forEach(s => {
+      if (melhor !== null && s.m !== melhor && melhorDe(tipo, melhor, s.m) === s.m) E.pr[e.grupo]++;
+      melhor = melhor === null ? s.m : melhorDe(tipo, melhor, s.m);
+    });
+  }));
+  return E;
+}
+function familiasConq() {
+  const E = estatisticasConq(), Q = sequenciaSemanas();
+  const f = [];
+  Object.keys(GRUPOS).forEach(g => {
+    const nome = GRUPOS[g].toLowerCase();
+    f.push({ id: 'dias-' + g, grupo: g, glifo: g, titulo: 'Dias de treino de ' + nome, valor: E.dias[g].size, marcas: [5, 10, 25, 50, 100], rot: String, fmt: v => v + (v === 1 ? ' dia' : ' dias') });
+    f.push({ id: 'kg-' + g, grupo: g, glifo: 'peso', titulo: 'Quilos movidos: ' + nome, valor: Math.round(E.kg[g]), marcas: [1000, 5000, 10000, 25000, 50000], rot: abrev, fmt: v => fmtKg(v) + ' kg' });
+    f.push({ id: 'pr-' + g, grupo: g, glifo: 'estrela', titulo: 'Recordes de carga: ' + nome, valor: E.pr[g], marcas: [1, 5, 10, 25, 50], rot: String, fmt: v => v + (v === 1 ? ' recorde' : ' recordes') });
+  });
+  f.push({ id: 'prancha-total', grupo: 'abdomen', glifo: 'tempo', titulo: 'Tempo acumulado de prancha', valor: E.tempoAcum, marcas: [300, 900, 1800, 3600, 7200], rot: fmtTempoCurto, fmt: fmtTempoCurto });
+  f.push({ id: 'prancha-marca', grupo: 'abdomen', glifo: 'tempo', titulo: 'Maior tempo de prancha numa série', valor: E.melhorTempo, marcas: [30, 60, 90, 120, 180], rot: fmtTempoCurto, fmt: fmtTempoCurto });
+  f.push({ id: 'treinos', grupo: 'geral', glifo: 'estrela', titulo: 'Dias de treino', valor: E.diasTodos.size, marcas: [1, 10, 25, 50, 100], rot: String, fmt: v => v + (v === 1 ? ' dia' : ' dias') });
+  f.push({ id: 'kg-total', grupo: 'geral', glifo: 'peso', titulo: 'Quilos movidos no total', valor: Math.round(E.kgTotal), marcas: [1000, 10000, 50000, 250000, 1000000], rot: abrev, fmt: v => fmtKg(v) + ' kg' });
+  f.push({ id: 'semanas', grupo: 'geral', glifo: 'chama', titulo: 'Semanas seguidas com todos os treinos', valor: Q.melhor, marcas: [1, 2, 4, 8, 12, 24], rot: String, fmt: v => v + (v === 1 ? ' semana' : ' semanas') });
+  return f;
+}
+function todasConquistas() {
+  const out = [];
+  familiasConq().forEach(f => f.marcas.forEach((m, i) => out.push({ id: f.id + ':' + i, grupo: f.grupo, fam: f, tier: i, marca: m, ganho: f.valor >= m })));
+  return out;
+}
+function sincronizarConquistas() {
+  if (!dados.conquistas || typeof dados.conquistas !== 'object') dados.conquistas = {};
+  const agora = new Date().toISOString(), novas = [];
+  todasConquistas().forEach(c => { if (c.ganho && !dados.conquistas[c.id]) { dados.conquistas[c.id] = agora; novas.push(c.id); } });
+  if (novas.length) salvar();
+  return novas;
+}
+function semanaRecemCompleta(ref) {
+  const f = faixaSemana(ref);
+  if (!f.total || f.feitos < f.total) return false;
+  if (!Array.isArray(dados.semanasOk)) dados.semanasOk = [];
+  if (dados.semanasOk.includes(f.chave)) return false;
+  dados.semanasOk.push(f.chave);
+  return true;
+}
+// Ao abrir o app pela primeira vez com histórico, as conquistas antigas entram sem comemoração.
+function iniciarConquistas() {
+  if (!dados.conquistas) {
+    sincronizarConquistas();
+    if (!Array.isArray(dados.semanasOk)) {
+      dados.semanasOk = [];
+      const ids = treinosDaSemana().map(t => t.id), m = semanasFeitas();
+      Object.keys(m).forEach(k => { if (ids.length && ids.every(id => m[k].has(id))) dados.semanasOk.push(k); });
+      salvar();
+    }
+  }
+}
+
+function glifoSvg(key, x, y, s) {
+  if (GRUPOS[key]) return `<svg class="gl" x="${x}" y="${y}" width="${s * 48 / 66}" height="${s}" viewBox="0 0 48 66">${figuraGrupo(key)}</svg>`;
+  const P = {
+    peso: '<rect x="1" y="9" width="3" height="6" rx="1"/><rect x="4" y="6" width="3.5" height="12" rx="1.2"/><rect x="7.5" y="11" width="9" height="2"/><rect x="16.5" y="6" width="3.5" height="12" rx="1.2"/><rect x="20" y="9" width="3" height="6" rx="1"/>',
+    estrela: '<path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/>',
+    chama: `<path d="${PATH_CHAMA}"/>`,
+    tempo: '<circle cx="12" cy="13.5" r="8" fill="none" stroke-width="2.4"/><rect x="10" y="1.5" width="4" height="2.6" rx="1"/><path d="M12 8.5v5.5l3.5 2" fill="none" stroke-width="2.2" stroke-linecap="round"/>'
+  };
+  return `<svg class="gl gl2" x="${x - 2}" y="${y + 2}" width="${s}" height="${s}" viewBox="0 0 24 24">${P[key] || ''}</svg>`;
+}
+function emblema(i, glifo, rot, ganho, px) {
+  const nivel = NIVEIS[i] ? NIVEIS[i].n : '';
+  return `<svg class="emb${ganho ? '' : ' bloq'}" viewBox="0 0 64 78" width="${px}" height="${Math.round(px * 78 / 64)}" role="img" aria-label="${esc(nivel)}${ganho ? '' : ' (bloqueada)'}">
+    <path d="M32 3L58 17V45L32 59L6 45V17Z" fill="${ganho ? 'url(#t' + i + ')' : 'url(#tx)'}" stroke="${ganho ? 'rgba(255,255,255,.6)' : 'var(--borda)'}" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M32 9L53 20.5V42.5L32 54L11 42.5V20.5Z" fill="none" stroke="${ganho ? 'rgba(0,0,0,.28)' : 'var(--borda)'}" stroke-width="1.5" stroke-linejoin="round"/>
+    ${glifoSvg(glifo, 21, 14, 28)}
+    <rect x="8" y="58" width="48" height="17" rx="8.5" fill="${ganho ? '#0b1220' : 'var(--sec)'}" stroke="${ganho ? 'rgba(255,255,255,.4)' : 'var(--borda)'}"/>
+    <text x="32" y="70" text-anchor="middle" font-size="10.5" font-weight="700" fill="${ganho ? '#ffffff' : 'var(--muted)'}" font-family="Arial,Helvetica,sans-serif">${esc(rot)}</text>
+  </svg>`;
+}
+
+let abaHome = 'treinos';
+function barraHome() {
+  const b = (id, txt) => `<button class="aba${abaHome === id ? ' ativa' : ''}" onclick="mudarAbaHome('${id}')">${txt}</button>`;
+  return `<div class="abas">${b('treinos', 'Treinos')}${b('conquistas', 'Conquistas')}</div>`;
+}
+function mudarAbaHome(a) { abaHome = a; redesenhar(); }
+
+function htmlConquistas() {
+  sincronizarConquistas();
+  const lista = todasConquistas();
+  const resumo = g => { const l = lista.filter(c => c.grupo === g); return [l.filter(c => c.ganho).length, l.length]; };
+  const [gg, gt] = resumo('geral');
+  let h = `<div class="card clicavel" onclick="ir('grupo','geral')"><div class="tile-geral">
+      ${emblema(2, 'estrela', gg + '/' + gt, true, 54)}
+      <div><h3 style="margin:0">Geral</h3><div class="muted">Treinos, quilos e semanas seguidas</div><div class="muted"><b>${gg}</b> de ${gt} conquistas</div></div>
+    </div></div>`;
+  h += '<div class="grade">';
+  Object.keys(GRUPOS).forEach(g => {
+    const [a, t] = resumo(g);
+    h += `<div class="tile" onclick="ir('grupo','${g}')">${iconeGrupo(g, 64)}<b>${esc(GRUPOS[g])}</b><span>${a} de ${t}</span></div>`;
+  });
+  return h + '</div>';
+}
+function telaGrupo(g) {
+  const nome = g === 'geral' ? 'Geral' : GRUPOS[g];
+  if (!nome) return resetHome();
+  titulo.textContent = nome;
+  sincronizarConquistas();
+  let h = '';
+  familiasConq().filter(f => f.grupo === g).forEach(f => {
+    const prox = f.marcas.find(m => f.valor < m);
+    const ganhas = f.marcas.filter(m => f.valor >= m).length;
+    const pct = prox ? Math.min(100, Math.round(f.valor / prox * 100)) : 100;
+    h += `<div class="card"><h3>${esc(f.titulo)}</h3>
+      <div class="muted"><b style="color:var(--texto)">${esc(f.fmt(f.valor))}</b>${prox ? ' · próxima: ' + esc(f.fmt(prox)) : ' · todas conquistadas!'} (${ganhas} de ${f.marcas.length})</div>
+      <div class="barra"><i style="width:${pct}%"></i></div>
+      <div class="emblemas">${f.marcas.map((m, i) => `<div class="emb-item">${emblema(i, f.glifo, f.rot(m), f.valor >= m, 62)}<span>${NIVEIS[i].n}</span></div>`).join('')}</div>
+    </div>`;
+  });
+  app.innerHTML = h;
+}
+function htmlConquistasNovas(ids) {
+  if (!ids || !ids.length) return '';
+  const lista = todasConquistas().filter(c => ids.includes(c.id));
+  if (!lista.length) return '';
+  let h = '<div class="card destaque"><h3>Conquistas novas!</h3>';
+  lista.forEach(c => {
+    h += `<div class="conq-nova">${emblema(c.tier, c.fam.glifo, c.fam.rot(c.marca), true, 50)}
+      <div><b>${esc(c.fam.titulo)}</b><div class="muted">${NIVEIS[c.tier].n} · ${esc(c.fam.fmt(c.marca))}</div></div></div>`;
+  });
+  return h + '</div>';
+}
+
+// =====================================================================
+//  IMAGENS PARA COMPARTILHAR (vertical 9:16)
+// =====================================================================
+const FONTE_IMG = 'Roboto, "Segoe UI", Arial, sans-serif';
+function novoCanvas(k) {
+  const c = document.createElement('canvas');
+  c.width = Math.round(1080 * k); c.height = Math.round(1920 * k);
+  const x = c.getContext('2d');
+  x.scale(k, k);
+  return [c, x];
+}
+function rr(x, a, b, w, h, r) {
+  x.beginPath();
+  x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r);
+  x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath();
+}
+function fundoImagem(x) {
+  x.fillStyle = '#000000'; x.fillRect(0, 0, 1080, 1920);
+  let g = x.createRadialGradient(540, 0, 40, 540, 0, 1150);
+  g.addColorStop(0, 'rgba(37,99,235,.55)'); g.addColorStop(1, 'rgba(37,99,235,0)');
+  x.fillStyle = g; x.fillRect(0, 0, 1080, 1920);
+  g = x.createRadialGradient(540, 1920, 40, 540, 1920, 800);
+  g.addColorStop(0, 'rgba(29,78,216,.35)'); g.addColorStop(1, 'rgba(29,78,216,0)');
+  x.fillStyle = g; x.fillRect(0, 0, 1080, 1920);
+  x.strokeStyle = '#1e3a8a'; x.lineWidth = 4; rr(x, 30, 30, 1020, 1860, 56); x.stroke();
+}
+function txtImg(x, t, px, py, tam, cor, peso, al, maxW) {
+  x.fillStyle = cor; x.textAlign = al || 'center'; x.textBaseline = 'alphabetic';
+  do { x.font = (peso || 'bold') + ' ' + tam + 'px ' + FONTE_IMG; tam -= 2; } while (maxW && x.measureText(t).width > maxW && tam > 20);
+  x.fillText(t, px, py);
+}
+function chamaImg(x, cx, cy, tam, apagada) {
+  x.save();
+  x.translate(cx - tam / 2, cy - tam / 2); x.scale(tam / 24, tam / 24);
+  const g = x.createLinearGradient(12, 0, 12, 24);
+  g.addColorStop(0, apagada ? '#6b7280' : '#fde68a'); g.addColorStop(.45, apagada ? '#4b5563' : '#f59e0b'); g.addColorStop(1, apagada ? '#374151' : '#ea580c');
+  x.fillStyle = g; x.fill(new Path2D(PATH_CHAMA));
+  x.restore();
+}
+function faixaImg(x, f, y) {
+  const n = Math.max(1, f.total), area = 900, passo = area / n, r = Math.min(58, passo * .36);
+  f.slots.forEach((s, i) => {
+    const cx = 90 + passo * i + passo / 2;
+    x.beginPath(); x.arc(cx, y, r, 0, Math.PI * 2);
+    if (s.feito) { x.fillStyle = '#2563eb'; x.fill(); x.lineWidth = 4; x.strokeStyle = '#93c5fd'; x.stroke();
+      x.strokeStyle = '#ffffff'; x.lineWidth = 9; x.lineCap = 'round'; x.lineJoin = 'round';
+      x.beginPath(); x.moveTo(cx - r * .38, y + r * .02); x.lineTo(cx - r * .08, y + r * .32); x.lineTo(cx + r * .42, y - r * .28); x.stroke();
+    } else { x.fillStyle = '#0f1014'; x.fill(); x.lineWidth = 4; x.strokeStyle = '#1e3a8a'; x.stroke(); }
+    txtImg(x, s.rot, cx, y + r + 52, 38, s.feito ? '#f5f5f7' : '#a1a1aa', 'bold', 'center');
+  });
+}
+function cartaoImg(x, a, b, w, h, numero, rotulo) {
+  rr(x, a, b, w, h, 36); x.fillStyle = '#0f1014'; x.fill(); x.lineWidth = 3; x.strokeStyle = '#1e3a8a'; x.stroke();
+  txtImg(x, numero, a + w / 2, b + h * .56, 112, '#f5f5f7', 'bold', 'center', w - 60);
+  txtImg(x, rotulo, a + w / 2, b + h * .86, 42, '#93c5fd', 'normal', 'center', w - 40);
+}
+function rodapeImg(x) {
+  const n = (cfg.nomeImagem || '').trim();
+  if (n) txtImg(x, 'Treino de ' + n, 540, 1840, 46, '#a1a1aa', 'normal', 'center', 900);
+}
+function imgTreino(s, k) {
+  const [c, x] = novoCanvas(k || 1);
+  fundoImagem(x);
+  const d = new Date(s.inicio);
+  txtImg(x, 'TREINO CONCLUÍDO', 540, 190, 46, '#60a5fa', 'bold', 'center');
+  txtImg(x, s.nome, 540, 330, 82, '#f5f5f7', 'bold', 'center', 940);
+  txtImg(x, DIAS_LONGO[d.getDay()] + ', ' + dataLonga(s.inicio), 540, 410, 44, '#a1a1aa', 'normal', 'center');
+  cartaoImg(x, 90, 500, 900, 250, fmtDuracao(s.duracao), 'tempo de treino');
+  cartaoImg(x, 90, 790, 900, 250, s.feitos + ' de ' + s.total, 'exercícios feitos');
+  cartaoImg(x, 90, 1080, 900, 250, fmtKg(s.volume), 'quilos movidos');
+  const f = faixaSemana(d), q = sequenciaSemanas();
+  if (f.total) {
+    txtImg(x, 'Semana: ' + f.feitos + ' de ' + f.total + ' treinos', 540, 1440, 44, '#f5f5f7', 'bold', 'center');
+    faixaImg(x, f, 1550);
+    if (q.atual > 0 && f.chave === chaveData(segundaDe(new Date()))) {
+      chamaImg(x, 330, 1745, 74, !q.completaAgora);
+      txtImg(x, q.atual + (q.atual === 1 ? ' semana seguida' : ' semanas seguidas'), 400, 1765, 44, '#fbbf24', 'bold', 'left', 520);
+    }
+  }
+  rodapeImg(x);
+  return c;
+}
+function imgSemana(chave, k) {
+  const [c, x] = novoCanvas(k || 1);
+  fundoImagem(x);
+  const ref = new Date(chave + 'T00:00:00'), f = faixaSemana(ref), q = sequenciaSemanas(), st = semanaStats(ref);
+  txtImg(x, 'SEMANA CONCLUÍDA', 540, 200, 62, '#60a5fa', 'bold', 'center');
+  chamaImg(x, 540, 560, 520, false);
+  txtImg(x, String(q.atual || 1), 540, 690, 210, '#ffffff', 'bold', 'center');
+  txtImg(x, (q.atual || 1) === 1 ? 'semana seguida' : 'semanas seguidas', 540, 880, 60, '#fbbf24', 'bold', 'center', 900);
+  faixaImg(x, f, 1060);
+  cartaoImg(x, 90, 1290, 435, 250, String(st.exercicios), 'exercícios');
+  cartaoImg(x, 555, 1290, 435, 250, fmtKg(st.kg), 'quilos movidos');
+  txtImg(x, 'Todos os ' + f.total + ' treinos da semana cumpridos', 540, 1680, 42, '#f5f5f7', 'normal', 'center', 940);
+  rodapeImg(x);
+  return c;
+}
+function criarImagem(tipo, arg, k) {
+  if (tipo === 'semana') return imgSemana(arg, k);
+  const s = dados.sessoes.find(z => z.id === arg);
+  return s ? imgTreino(s, k) : null;
+}
+function nomeArquivoImagem(tipo, arg) {
+  if (tipo === 'semana') return 'semana-concluida-' + arg + '.png';
+  const s = dados.sessoes.find(z => z.id === arg);
+  return 'treino-' + (s ? dataLocal(s.inicio) : 'concluido') + '.png';
+}
+function paraBlob(c) { return new Promise(r => c.toBlob(r, 'image/png')); }
+function salvarBlob(blob, nome) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = nome; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+}
+async function baixarImagem(tipo, arg) {
+  const c = criarImagem(tipo, arg, 1);
+  if (!c) return;
+  salvarBlob(await paraBlob(c), nomeArquivoImagem(tipo, arg));
+}
+async function compartilharImagem(tipo, arg) {
+  const c = criarImagem(tipo, arg, 1);
+  if (!c) return;
+  const blob = await paraBlob(c), nome = nomeArquivoImagem(tipo, arg);
+  try {
+    const arq = new File([blob], nome, { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [arq] })) {
+      await navigator.share({ files: [arq], title: 'Meu treino' });
+      return;
+    }
+  } catch (e) { if (e && e.name === 'AbortError') return; }
+  salvarBlob(blob, nome);
+}
+function previaImagem(tipo, arg) {
+  setTimeout(() => {
+    const el = document.getElementById('previa-img');
+    const c = criarImagem(tipo, arg, .4);
+    if (el && c) el.src = c.toDataURL('image/png');
+  }, 0);
 }
 
 // =====================================================================
@@ -1345,6 +1888,10 @@ function telaConfig() {
     <label class="pequeno">Descanso padrão para exercícios novos (segundos)</label>
     <input type="number" inputmode="numeric" value="${cfg.descansoPadrao}" onchange="mudarDescansoPadrao(this.value)">
   </div>`;
+  h += `<div class="card"><h3>Imagem para compartilhar</h3>
+    <label class="pequeno">Nome no rodapé ("Treino de ...")</label>
+    <input value="${esc(cfg.nomeImagem || '')}" placeholder="Seu nome (deixe vazio para não mostrar)" onchange="cfg.nomeImagem=this.value.trim();salvarCfg()">
+  </div>`;
   const dias = cfg.ultimoBackup ? Math.floor((Date.now() - cfg.ultimoBackup) / 86400000) : null;
   const txtBackup = cfg.ultimoBackup
     ? `Último backup: ${dataLonga(new Date(cfg.ultimoBackup).toISOString())} (${dias === 0 ? 'hoje' : 'há ' + dias + (dias === 1 ? ' dia' : ' dias')}).`
@@ -1369,7 +1916,7 @@ function telaConfig() {
 function apagarTudo() {
   if (!confirm('Apagar TODOS os treinos e o histórico deste aparelho? Isso não pode ser desfeito. Exporte um backup antes, se quiser guardar.')) return;
   if (!confirm('Tem certeza? Tudo será apagado.')) return;
-  dados = { treinos: [], registros: [], sessoes: [] };
+  dados = { treinos: [], registros: [], sessoes: [], conquistas: {}, semanasOk: [] };
   rasc = {};
   sessao = null;
   cfg.planoAdicionado = false;
@@ -1401,6 +1948,8 @@ function importar(ev) {
       if (!confirm('Isso substitui os dados atuais. Continuar?')) return;
       dados = novo;
       if (!Array.isArray(dados.sessoes)) dados.sessoes = [];
+      garantirGrupos();
+      if (!dados.conquistas) { iniciarConquistas(); }
       sessao = null;
       salvar(); salvarSessao();
       resetHome();
@@ -1414,6 +1963,8 @@ function importar(ev) {
 // =====================================================================
 // Na primeira vez que o app abre, já vem com o plano semanal cadastrado.
 if (primeiraVez) adicionarPlano();
+garantirGrupos();
+iniciarConquistas();
 pedirPersistencia();
 desenhar();
 verificarSessaoEsquecida();
