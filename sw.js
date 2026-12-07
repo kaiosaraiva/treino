@@ -1,39 +1,33 @@
-// Em Trenós - service worker
-// A cada nova versão do app, troque o número abaixo (e o APP_VERSION no index.html).
-const VERSION = '1.5.0';
-const CACHE = 'em-trenos-' + VERSION;
-const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
+// Service worker: deixa o app funcionar sem internet.
+// Quando mudar o app, troque o número da versão abaixo para o celular pegar a atualização.
+const VERSAO = 'treino-v5';
+const ARQUIVOS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
-self.addEventListener('install', event => {
-  event.waitUntil(
-    caches.open(CACHE).then(cache =>
-      cache.addAll(ASSETS.map(url => new Request(url, { cache: 'reload' })))
-    )
-  );
-  // Não ativa sozinho: o app mostra "Nova versão disponível" e o botão Atualizar.
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(VERSAO).then(c => c.addAll(ARQUIVOS)));
+  // Não ativa sozinho: o app mostra "Nova versão disponível" e só atualiza quando a pessoa tocar em Atualizar.
 });
 
-self.addEventListener('activate', event => {
-  event.waitUntil(
+self.addEventListener('message', e => { if (e.data === 'ATUALIZAR') self.skipWaiting(); });
+
+self.addEventListener('activate', e => {
+  e.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k.startsWith('em-trenos-') && k !== CACHE).map(k => caches.delete(k))))
+      .then(nomes => Promise.all(nomes.filter(n => n !== VERSAO).map(n => caches.delete(n))))
       .then(() => self.clients.claim())
   );
 });
 
-self.addEventListener('message', event => {
-  if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting();
-});
-
-self.addEventListener('fetch', event => {
-  const req = event.request;
-  if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
-  event.respondWith(
-    caches.match(req, { ignoreSearch: true }).then(hit => {
-      if (hit) return hit;
-      return fetch(req).catch(() =>
-        req.mode === 'navigate' ? caches.match('./index.html') : Response.error()
-      );
-    })
+// Tenta a internet primeiro (para pegar versões novas) e cai no cache se estiver offline.
+self.addEventListener('fetch', e => {
+  if (e.request.method !== 'GET') return;
+  e.respondWith(
+    fetch(e.request)
+      .then(resp => {
+        const copia = resp.clone();
+        caches.open(VERSAO).then(c => c.put(e.request, copia));
+        return resp;
+      })
+      .catch(() => caches.match(e.request).then(r => r || caches.match('./index.html')))
   );
 });
